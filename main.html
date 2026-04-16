@@ -10,7 +10,32 @@
 	<script>
 		function secondHighest(arr) {
 			//Write your code here
-			
+			if (arr.length < 2) {
+        return -Infinity;
+    }
+
+    // Convert string inputs to numbers (kyunki prompt hamesha string deta hai)
+    let numbers = arr.map(Number);
+
+    let highest = -Infinity;
+    let secondHighest = -Infinity;
+
+    for (let i = 0; i < numbers.length; i++) {
+        let current = numbers[i];
+
+        // Agar current number highest se bada hai
+        if (current > highest) {
+            secondHighest = highest; // Purana highest ab second highest ban gaya
+            highest = current;       // Naya highest mil gaya
+        } 
+        // Agar current number highest se chhota hai par secondHighest se bada
+        else if (current < highest && current > secondHighest) {
+            secondHighest = current;
+        }
+    }
+
+    // Agar saare elements same hain, toh secondHighest update hi nahi hoga
+    return secondHighest;
 		}
 
 		function Main() {
